@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The_artist_Siddharth | Winter Art Competition 2027</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter & Outfit -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Custom Typography & Neon Energy Styling */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #07070c;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+    /* Subtle animated paint splash blobs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.06); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSlow 6.5s ease-in-out 1.5s infinite;
+    }
+    .glow-blob {
+      animation: pulseGlow 7s ease-in-out infinite;
+    }
+    /* Winter icy blue gradient border */
+    .tricolor-bar {
+      background: linear-gradient(90deg, #38bdf8 0%, #ffffff 50%, #6366f1 100%);
+    }
+    .anime-card {
+      background: rgba(17, 17, 29, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-orange-500 selection:text-white">
+
+  <!-- Background Neon Paint Splashes (Icy Blue, Cyan, Indigo, Violet) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="glow-blob absolute -top-24 -left-24 w-80 h-80 rounded-full bg-sky-500/20 blur-[110px]"></div>
+    <div class="glow-blob absolute top-1/4 -right-28 w-96 h-96 rounded-full bg-cyan-500/15 blur-[120px]"></div>
+    <div class="glow-blob absolute bottom-10 left-1/4 w-96 h-96 rounded-full bg-indigo-500/15 blur-[120px]"></div>
+    <div class="glow-blob absolute bottom-1/3 right-1/4 w-72 h-72 rounded-full bg-blue-600/15 blur-[110px]"></div>
+  </div>
+
+  <!-- Top Winter Accent Ribbon -->
+  <div class="tricolor-bar h-1.5 w-full fixed top-0 left-0 z-50"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-1.5 z-40 bg-[#07070c]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand / Organizer -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-orange-500 via-yellow-400 to-emerald-500 p-0.5 shadow-lg shadow-orange-500/20 overflow-hidden">
+          <!-- Put your DP image in the same folder as index.html and name it 109836.jpg -->
+          <img src="109836.jpg" onerror="this.src='https://placehold.co/100x100/0b0b14/facc15?text=TS'" alt="The_artist_Siddharth" class="w-full h-full rounded-full object-cover bg-[#0b0b14]" />
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-extrabold text-sm sm:text-base tracking-wide text-white">The_artist_Siddharth</span>
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-yellow-400 text-[#07070c] text-[10px] font-black" title="Verified Organizer">✓</span>
+          </div>
+          <p class="text-[11px] text-cyan-300/90 font-medium leading-tight">❄️ Winter Art Competition</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <a href="https://youtube.com/@TheartistSiddharth" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-600 hover:bg-red-500 text-white shadow-md transition flex items-center gap-1.5">
+          <span>▶</span>
+          <span class="hidden sm:inline">YouTube</span>
+        </a>
+        <button onclick="switchTab('public')" id="nav-public" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-orange-500 to-pink-600 text-white shadow-md transition">
+          Competition
+        </button>
+        <button onclick="switchTab('admin')" id="nav-admin" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center gap-1.5">
+          <span>🔒</span>
+          <span class="hidden sm:inline">Admin Panel</span>
+          <span class="sm:hidden">Admin</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Custom Toast Notification Banner (No alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-white/15 bg-[#121221] p-4 shadow-2xl transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <span id="toast-icon" class="text-xl">✅</span>
+      <div class="flex-1">
+        <p id="toast-title" class="font-bold text-sm text-white">Notification</p>
+        <p id="toast-msg" class="text-xs text-slate-300 mt-0.5"></p>
+      </div>
+      <button onclick="hideToast()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+    </div>
+  </div>
+
+  <!-- ==================== PUBLIC VIEW ==================== -->
+  <main id="view-public" class="max-w-6xl mx-auto px-4 pt-8 pb-20 space-y-16">
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative grid lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Hero Content -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <!-- Bold Promo Badge -->
+        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 rounded-full border border-yellow-400/40 bg-yellow-400/10 px-4 py-1.5 text-xs sm:text-sm font-extrabold text-yellow-300 shadow-lg shadow-yellow-500/10">
+          <span class="animate-pulse">🔥</span>
+          <span>First 10 Reservations FREE</span>
+          <span class="text-white/40">|</span>
+          <span class="text-orange-300">After that ₹1 Entry Fee</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-black leading-[1.08] tracking-tight">
+          <span class="block text-white">BIGGEST</span>
+          <span class="bg-gradient-to-r from-sky-300 via-cyan-200 to-indigo-400 bg-clip-text text-transparent">
+            WINTER
+          </span>
+          <span class="block text-white">
+            ART <span class="text-cyan-400">COMPETITION</span>
+          </span>
+        </h1>
+
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Show your creativity with vibrant color sketches &amp; paintings! Grab your markers, submit your masterpiece for our <strong class="text-white">Winter Art Competition (26 January 2027)</strong>, and win exciting cash prizes &amp; unique rewards for the <strong class="text-yellow-300">Top 10 winners</strong>.
+        </p>
+
+        <!-- Live Countdown Timer to Jan 26, 2027 -->
+        <div class="max-w-md mx-auto lg:mx-0">
+          <p class="text-[11px] uppercase tracking-widest text-slate-400 font-bold mb-2">Countdown to 26 January 2027</p>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3">
+            <div class="anime-card rounded-2xl p-2.5 sm:p-3 text-center border-t-2 border-t-orange-500">
+              <div id="cd-days" class="font-display text-xl sm:text-2xl font-black text-white">00</div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Days</div>
+            </div>
+            <div class="anime-card rounded-2xl p-2.5 sm:p-3 text-center border-t-2 border-t-white">
+              <div id="cd-hours" class="font-display text-xl sm:text-2xl font-black text-white">00</div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Hours</div>
+            </div>
+            <div class="anime-card rounded-2xl p-2.5 sm:p-3 text-center border-t-2 border-t-cyan-400">
+              <div id="cd-mins" class="font-display text-xl sm:text-2xl font-black text-white">00</div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Mins</div>
+            </div>
+            <div class="anime-card rounded-2xl p-2.5 sm:p-3 text-center border-t-2 border-t-emerald-500">
+              <div id="cd-secs" class="font-display text-xl sm:text-2xl font-black text-white">00</div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Secs</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+          <a href="#register-section" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-orange-500/25 hover:scale-[1.03] active:scale-[0.98] transition text-center">
+            🚀 Register Now Fast!
+          </a>
+          <a href="#prizes-section" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm sm:text-base transition text-center">
+            🏆 View Prizes (₹1,000)
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Hero Artwork: Custom SVG Illustration of Colorful Drawing Markers, Brushes & Sketchbook -->
+      <div class="lg:col-span-5 relative flex items-center justify-center">
+        <div class="anime-card rounded-3xl p-6 sm:p-8 w-full max-w-md relative overflow-hidden border border-white/10 shadow-2xl">
+          <!-- Subtle tricolor glow inside card -->
+          <div class="absolute -top-12 -right-12 w-36 h-36 bg-orange-500/25 rounded-full blur-2xl"></div>
+          <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-emerald-500/25 rounded-full blur-2xl"></div>
+
+          <!-- Inline SVG: Colorful Drawing Markers, Brush & Sketchbook -->
+          <svg viewBox="0 0 360 280" class="w-full h-auto relative z-10" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Colorful drawing markers, paintbrush, and sketchbook">
+            <!-- Sketchbook -->
+            <g transform="translate(80, 75) rotate(-6)">
+              <rect x="0" y="0" width="190" height="150" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+              <rect x="14" y="14" width="162" height="122" rx="8" fill="#0f172a"/>
+              <!-- Vibrant splash inside sketchbook -->
+              <circle cx="65" cy="65" r="28" fill="#ff9933" opacity="0.9"/>
+              <circle cx="115" cy="58" r="24" fill="#06b6d4" opacity="0.85"/>
+              <circle cx="95" cy="95" r="26" fill="#ec4899" opacity="0.85"/>
+              <circle cx="130" cy="96" r="18" fill="#22c55e" opacity="0.9"/>
+              <text x="95" y="79" text-anchor="middle" fill="#ffffff" font-family="Outfit, sans-serif" font-weight="900" font-size="16">WINTER</text>
+              <text x="95" y="96" text-anchor="middle" fill="#fde047" font-family="Inter, sans-serif" font-weight="700" font-size="9">ART 2027</text>
+              <!-- Spiral rings -->
+              <rect x="-8" y="18" width="16" height="8" rx="4" fill="#94a3b8"/>
+              <rect x="-8" y="42" width="16" height="8" rx="4" fill="#94a3b8"/>
+              <rect x="-8" y="66" width="16" height="8" rx="4" fill="#94a3b8"/>
+              <rect x="-8" y="90" width="16" height="8" rx="4" fill="#94a3b8"/>
+              <rect x="-8" y="114" width="16" height="8" rx="4" fill="#94a3b8"/>
+            </g>
+
+            <!-- Drawing Marker 1 (Neon Orange / Saffron) -->
+            <g class="animate-float" transform="translate(22, 24) rotate(24)">
+              <rect x="0" y="0" width="26" height="125" rx="6" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>
+              <rect x="0" y="28" width="26" height="58" fill="#1e293b" opacity="0.25"/>
+              <rect x="4" y="-22" width="18" height="24" rx="4" fill="#1e293b"/>
+              <polygon points="8,-22 18,-22 15,-36 11,-36" fill="#fb923c"/>
+              <rect x="2" y="112" width="22" height="12" rx="3" fill="#fed7aa"/>
+              <text x="13" y="68" text-anchor="middle" fill="#fff" font-size="8" font-weight="800" transform="rotate(-90 13 68)">MARKER</text>
+            </g>
+
+            <!-- Drawing Marker 2 (Cyan / Blue) -->
+            <g class="animate-float-delayed" transform="translate(285, 18) rotate(-22)">
+              <rect x="0" y="0" width="26" height="125" rx="6" fill="#06b6d4" stroke="#1e293b" stroke-width="2.5"/>
+              <rect x="0" y="28" width="26" height="58" fill="#0f172a" opacity="0.25"/>
+              <rect x="4" y="-22" width="18" height="24" rx="4" fill="#1e293b"/>
+              <polygon points="8,-22 18,-22 15,-36 11,-36" fill="#22d3ee"/>
+              <rect x="2" y="112" width="22" height="12" rx="3" fill="#cffafe"/>
+              <text x="13" y="68" text-anchor="middle" fill="#fff" font-size="8" font-weight="800" transform="rotate(-90 13 68)">COLOR</text>
+            </g>
+
+            <!-- Drawing Marker 3 (Emerald Green) -->
+            <g class="animate-float" transform="translate(260, 155) rotate(68)">
+              <rect x="0" y="0" width="22" height="105" rx="5" fill="#10b981" stroke="#1e293b" stroke-width="2.5"/>
+              <rect x="3" y="-18" width="16" height="20" rx="3" fill="#1e293b"/>
+              <polygon points="6,-18 16,-18 13,-30 9,-30" fill="#34d399"/>
+              <rect x="2" y="92" width="18" height="12" rx="2" fill="#d1fae5"/>
+            </g>
+
+            <!-- Paintbrush -->
+            <g class="animate-float-delayed" transform="translate(72, 200) rotate(-38)">
+              <rect x="0" y="0" width="14" height="96" rx="7" fill="#ec4899" stroke="#1e293b" stroke-width="2"/>
+              <rect x="-1" y="-18" width="16" height="20" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+              <path d="M-2,-18 Q7,-48 16,-18 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+            </g>
+
+            <!-- Sparkle stars -->
+            <text x="200" y="34" fill="#fde047" font-size="22">✦</text>
+            <text x="58" y="138" fill="#38bdf8" font-size="18">✦</text>
+            <text x="310" y="150" fill="#f472b6" font-size="20">★</text>
+          </svg>
+
+          <!-- Bottom Mini Highlights -->
+          <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-white/5 border border-white/10 p-2">
+              <div class="text-lg">🖍️</div>
+              <div class="text-[11px] font-bold text-slate-200">Markers</div>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-2">
+              <div class="text-lg">🎨</div>
+              <div class="text-[11px] font-bold text-slate-200">Paintings</div>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-2">
+              <div class="text-lg">🏆</div>
+              <div class="text-[11px] font-bold text-yellow-300">Top 10 Prize</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE SPOT COUNTER -->
+    <section class="anime-card rounded-3xl p-5 sm:p-7 border border-cyan-500/30 shadow-xl shadow-cyan-500/5">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-center md:text-left">
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white flex items-center justify-center md:justify-start gap-2">
+            <span>⚡</span>
+            <span>Live Free Spot Counter</span>
+          </h2>
+          <p id="spot-status-subtext" class="text-xs sm:text-sm text-slate-300 mt-1">
+            First 10 registrations are completely free. After 10, entry fee is just ₹1 via PhonePe!
+          </p>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="text-center bg-black/40 rounded-2xl px-5 py-3 border border-white/10">
+            <div id="free-spots-left" class="font-display text-3xl sm:text-4xl font-black text-emerald-400">10</div>
+            <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Free Spots Left</div>
+          </div>
+          <div class="text-center bg-black/40 rounded-2xl px-5 py-3 border border-white/10">
+            <div id="total-registered" class="font-display text-3xl sm:text-4xl font-black text-white">0</div>
+            <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Total Joined</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-5">
+        <div class="h-3.5 w-full rounded-full bg-white/10 overflow-hidden p-0.5">
+          <div id="spot-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-orange-500 transition-all duration-500" style="width: 0%;"></div>
+        </div>
+        <div class="flex justify-between text-[11px] font-semibold text-slate-400 mt-1.5">
+          <span>0 Joined</span>
+          <span>10 Free Spots Limit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REGISTRATION FORM + AUTOMATIC FEE LOGIC -->
+    <section id="register-section" class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 anime-card rounded-3xl p-6 sm:p-8 border border-white/10 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-black text-white">Register Your Artwork</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Fill in your details and upload a clear photo of your drawing.</p>
+          </div>
+          <span id="form-fee-badge" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            FREE ENTRY (Spot Available)
+          </span>
+        </div>
+
+        <!-- Automatic Dynamic Fee Banner -->
+        <div id="dynamic-fee-banner" class="mb-6 rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3">
+          <span class="text-2xl">🎉</span>
+          <div>
+            <p class="font-extrabold text-emerald-300 text-sm sm:text-base">Congrats! Your spot is FREE!</p>
+            <p class="text-xs text-emerald-100/80">You are among the first 10 participants. No payment required!</p>
+          </div>
+        </div>
+
+        <form id="registration-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">Full Name *</label>
+              <input id="inp-name" type="text" required placeholder="e.g. Aarav Sharma"
+                class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">Phone Number *</label>
+              <input id="inp-phone" type="tel" required placeholder="e.g. 9876543210"
+                class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Gmail Address *</label>
+            <input id="inp-gmail" type="email" required placeholder="e.g. yourname@gmail.com"
+              class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-400" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Art Category *</label>
+            <select id="inp-category" required
+              class="w-full rounded-xl bg-[#121221] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-400 cursor-pointer">
+              <option value="Color Sketch (Markers / Pencils)" class="bg-[#121221] text-white">Color Sketch (Markers / Pencils)</option>
+              <option value="Color Painting (Watercolor / Acrylic)" class="bg-[#121221] text-white">Color Painting (Watercolor / Acrylic)</option>
+              <option value="Mixed Media (Color Only)" class="bg-[#121221] text-white">Mixed Media (Color Only)</option>
+            </select>
+          </div>
+
+          <!-- Upload Drawing Photo with Live Preview -->
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Upload Drawing Photo (Color Only) *</label>
+            <div onclick="document.getElementById('inp-image').click()"
+              class="block w-full rounded-2xl border-2 border-dashed border-orange-400/50 hover:border-orange-400 bg-white/5 hover:bg-white/10 p-5 text-center cursor-pointer transition">
+              <input id="inp-image" type="file" accept="image/*" class="hidden" />
+              <div id="upload-placeholder" class="space-y-2">
+                <div class="text-3xl">📸</div>
+                <p class="text-sm font-bold text-white">Tap to Upload Your Drawing</p>
+                <span class="inline-block px-4 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs font-extrabold">
+                  Choose Photo from Gallery
+                </span>
+                <p class="text-[11px] text-slate-400">JPG, PNG, or WEBP • Clear bright photo</p>
+              </div>
+              <div id="upload-preview-wrap" class="hidden space-y-2">
+                <img id="upload-preview-img" src="" alt="Drawing Preview" class="max-h-52 mx-auto rounded-xl object-contain border border-white/15 shadow-lg" />
+                <p class="text-xs font-bold text-emerald-300">✅ Photo attached — tap to change</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Payment Options Section (Automatically Revealed when >= 10 Registered) -->
+          <div id="phonepe-section" class="hidden space-y-4">
+            <div class="grid md:grid-cols-2 gap-4">
+              <!-- Option A: UPI ₹1 -->
+              <div class="rounded-2xl border-2 border-purple-500/50 bg-purple-950/30 p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-cyan-500 text-white font-black flex items-center justify-center text-[11px]">UPI</span>
+                    <div>
+                      <h3 class="font-extrabold text-white text-sm">Option A: Pay ₹1 via UPI</h3>
+                      <p class="text-[10px] text-purple-200">GPay, PhonePe, Paytm, any UPI</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-lg bg-yellow-400 text-[#07070c] font-black text-[10px]">₹1</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-2.5 text-center shadow-lg max-w-[160px] mx-auto">
+                  <img src="109831.jpg" onerror="this.src='https://placehold.co/200x200/1e1b4b/facc15?text=UPI+QR'" alt="Scan to Pay ₹1 via UPI" class="w-32 h-32 mx-auto rounded-lg object-contain" />
+                  <p class="text-[10px] font-extrabold text-slate-900 mt-1">Scan with Any UPI App</p>
+                </div>
+
+                <a href="upi://pay?pa=siddharth@ybl&pn=The_artist_Siddharth&am=1&cu=INR&tn=ArtCompetition2027"
+                   class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:brightness-110 text-white font-extrabold text-xs shadow-lg transition">
+                  <span>💸</span>
+                  <span>Pay ₹1 via UPI App</span>
+                </a>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-purple-200 mb-1">Transaction ID / UTR *</label>
+                  <input id="inp-utr" type="text" placeholder="Enter 12-digit UPI UTR"
+                    class="w-full rounded-xl bg-black/40 border border-purple-400/40 px-3 py-2 text-xs text-white placeholder-purple-300/50 focus:outline-none focus:border-yellow-400" />
+                </div>
+              </div>
+
+              <!-- Option B: Offline Pay -->
+              <div class="rounded-2xl border-2 border-amber-500/50 bg-amber-950/25 p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-500 text-[#07070c] font-black flex items-center justify-center text-sm">🤝</span>
+                      <div>
+                        <h3 class="font-extrabold text-white text-sm">Option B: Offline Pay</h3>
+                        <p class="text-[10px] text-amber-200">Pay cash &amp; approve with code</p>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-xs text-amber-100/85 leading-relaxed">
+                    Don't have UPI right now? Tap below to <strong class="text-white">save your registration &amp; drawing</strong> immediately. You'll get a unique 4-digit code (like <code class="text-yellow-300 font-bold">ART-1234</code>).
+                  </p>
+                  <ul class="text-[11px] text-amber-200/80 space-y-1">
+                    <li>• Your details &amp; drawing are saved right away</li>
+                    <li>• Pay ₹1 offline to Siddharth</li>
+                    <li>• Admin approves your code to confirm entry</li>
+                  </ul>
+                </div>
+
+                <button type="button" onclick="submitOfflinePay()"
+                  class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 text-[#07070c] font-black text-xs sm:text-sm shadow-lg transition">
+                  🤝 Offline Pay — Save &amp; Get Code
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offline Pay Code Success Card -->
+          <div id="offline-code-card" class="hidden rounded-2xl border-2 border-emerald-400/60 bg-emerald-950/35 p-5 text-center space-y-2">
+            <div class="text-3xl">🎫</div>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Registration Saved — Pending Offline Approval</p>
+            <div class="inline-block px-5 py-2 rounded-xl bg-black/50 border border-yellow-400/60">
+              <span id="generated-offline-code" class="font-display text-2xl sm:text-3xl font-black tracking-widest text-yellow-300">ART-0000</span>
+            </div>
+            <p class="text-xs text-emerald-100/90 max-w-md mx-auto">
+              Save this code! Send <strong class="text-yellow-300" id="generated-offline-code-inline">ART-0000</strong> to <strong>The_artist_Siddharth</strong> after paying ₹1 offline so your entry gets approved in the Admin Panel.
+            </p>
+          </div>
+
+          <button type="submit" id="submit-btn"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 via-yellow-500 to-emerald-500 text-[#07070c] font-display font-black text-base sm:text-lg shadow-xl hover:brightness-110 active:scale-[0.99] transition">
+            Submit Free Registration 🚀
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column: 5. RULES SECTION & Quick Info -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="anime-card rounded-3xl p-6 border border-white/10">
+          <h3 class="font-display text-xl font-black text-white flex items-center gap-2 mb-4">
+            <span>📜</span>
+            <span>Competition Rules</span>
+          </h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+              <span class="text-lg leading-none">✅</span>
+              <div>
+                <p class="font-bold text-emerald-300">Color Sketch Allowed</p>
+                <p class="text-xs text-slate-300 mt-0.5">Markers, color pencils, brush pens, oil pastels are welcome.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+              <span class="text-lg leading-none">✅</span>
+              <div>
+                <p class="font-bold text-emerald-300">Color Painting Allowed</p>
+                <p class="text-xs text-slate-300 mt-0.5">Watercolor, acrylic, gouache, or poster colors on paper/canvas.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-rose-500/10 border border-rose-500/25">
+              <span class="text-lg leading-none">❌</span>
+              <div>
+                <p class="font-bold text-rose-300">No Black &amp; White Sketches</p>
+                <p class="text-xs text-slate-300 mt-0.5">Strictly color artwork only. Graphite-only or B&amp;W entries will be disqualified.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-rose-500/10 border border-rose-500/25">
+              <span class="text-lg leading-none">🚫</span>
+              <div>
+                <p class="font-bold text-rose-300">No AI-Generated Drawings</p>
+                <p class="text-xs text-slate-300 mt-0.5">AI-generated or digitally traced art is strictly not allowed. Only handmade artwork will be accepted.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="anime-card rounded-3xl p-6 border border-orange-500/25 bg-gradient-to-br from-orange-500/10 to-purple-500/10">
+          <h3 class="font-display text-lg font-black text-white flex items-center gap-2 mb-2">
+            <span>💡</span>
+            <span>How to Win?</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Focus on clean linework, bold marker blending, vibrant shading, and creative composition. Results will be announced by <strong class="text-yellow-300">The_artist_Siddharth</strong> after judging all submissions from 26 January!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRIZES SECTION -->
+    <section id="prizes-section" class="space-y-6">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-4 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/30 text-yellow-300 font-extrabold text-xs uppercase tracking-wider">
+          Mega Cash Pool &amp; Rewards
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-black text-white">
+          ₹1,000 Cash Prize <span class="text-orange-400">+</span> Top 10 Get Unique Prize!
+        </h2>
+        <p class="text-slate-400 text-sm max-w-xl mx-auto">
+          Compete with talented artists across India. Top 3 take home trophies, cash &amp; art kits—and Top 10 winners get exclusive unique prizes!
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-5">
+        <!-- 1st Prize -->
+        <div class="anime-card rounded-3xl p-6 border-2 border-yellow-400/50 bg-gradient-to-b from-yellow-500/15 to-transparent text-center shadow-xl shadow-yellow-500/10 transform sm:-translate-y-2">
+          <div class="text-5xl mb-3">🏆</div>
+          <div class="inline-block px-3 py-1 rounded-full bg-yellow-400 text-[#07070c] font-black text-xs mb-2">1ST PRIZE</div>
+          <h3 class="font-display text-2xl font-black text-white">Cash + Trophy</h3>
+          <p class="text-xs text-yellow-200/90 mt-2">Winner's share of the ₹1,000 pool + Premium Art Marker Kit &amp; Shoutout!</p>
+        </div>
+
+        <!-- 2nd Prize -->
+        <div class="anime-card rounded-3xl p-6 border border-slate-300/40 bg-gradient-to-b from-slate-300/10 to-transparent text-center">
+          <div class="text-5xl mb-3">🥈</div>
+          <div class="inline-block px-3 py-1 rounded-full bg-slate-200 text-[#07070c] font-black text-xs mb-2">2ND PRIZE</div>
+          <h3 class="font-display text-2xl font-black text-white">Cash + Medal</h3>
+          <p class="text-xs text-slate-300 mt-2">Silver Medal + Cash Reward + Professional Sketch Brushes Set.</p>
+        </div>
+
+        <!-- 3rd Prize -->
+        <div class="anime-card rounded-3xl p-6 border border-amber-600/50 bg-gradient-to-b from-amber-700/15 to-transparent text-center">
+          <div class="text-5xl mb-3">🥉</div>
+          <div class="inline-block px-3 py-1 rounded-full bg-amber-500 text-[#07070c] font-black text-xs mb-2">3RD PRIZE</div>
+          <h3 class="font-display text-2xl font-black text-white">Cash + Kit</h3>
+          <p class="text-xs text-amber-200/90 mt-2">Bronze Medal + Cash Reward + Color Palette &amp; Sketchbook Pack.</p>
+        </div>
+      </div>
+
+      <div class="anime-card rounded-2xl p-4 text-center border border-cyan-500/30 bg-cyan-500/5">
+        <p class="text-sm font-bold text-cyan-200">
+          🎁 <span class="text-white">Bonus for Ranks 4 to 10:</span> Top 10 Winners ALL get a Unique Surprise Prize &amp; Digital Certificate!
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 7. ADMIN DASHBOARD VIEW ==================== -->
+  <section id="view-admin" class="hidden max-w-6xl mx-auto px-4 pt-8 pb-20 space-y-6">
+    <!-- Admin Login Gate -->
+    <div id="admin-login-card" class="max-w-md mx-auto anime-card rounded-3xl p-8 border border-white/15 text-center space-y-5 mt-8">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-orange-500 to-purple-600 flex items-center justify-center text-3xl shadow-lg">
+        🔐
+      </div>
+      <div>
+        <h2 class="font-display text-2xl font-black text-white">Admin Dashboard</h2>
+        <p class="text-xs text-slate-400 mt-1">Only <strong class="text-white">The_artist_Siddharth</strong> can view submissions &amp; verify payments.</p>
+      </div>
+
+      <form id="admin-login-form" class="space-y-3 text-left">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Admin Passcode</label>
+          <input id="admin-pass-input" type="password" placeholder="Enter passcode" required
+            class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-orange-400" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-pink-600 text-white font-extrabold text-sm shadow-lg hover:brightness-110 transition">
+          Unlock Admin Panel
+        </button>
+      </form>
+      <p class="text-[11px] text-slate-500">Demo testing passcode: <code class="text-yellow-300 font-bold">siddharth26</code></p>
+    </div>
+
+    <!-- Admin Unlocked Content -->
+    <div id="admin-dashboard-content" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 anime-card rounded-3xl p-6 border border-white/10">
+        <div>
+          <h2 class="font-display text-2xl font-black text-white">Submissions &amp; Payment Manager</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Manage registered artists, drawing thumbnails, and ₹1 PhonePe UTR verification.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="addDemoFillToTen()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-200 text-xs font-bold transition">
+            + Test: Fill to 10 Spots
+          </button>
+          <button onclick="lockAdmin()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Setup Note for Real PhonePe QR / UPI -->
+      <div class="rounded-2xl p-4 bg-yellow-400/10 border border-yellow-400/30 text-xs text-yellow-100 leading-relaxed">
+        <strong>📌 How to add your real PhonePe QR / UPI ID:</strong> In the HTML code, search for <code class="bg-black/40 px-1.5 py-0.5 rounded text-yellow-300">siddharth@ybl</code> and replace it with your own PhonePe UPI ID. Replace the SVG QR inside <code class="bg-black/40 px-1.5 py-0.5 rounded text-yellow-300">#phonepe-section</code> with an <code class="bg-black/40 px-1.5 py-0.5 rounded">&lt;img src="your-qr.jpg"&gt;</code> tag showing your PhonePe QR screenshot!
+      </div>
+
+      <!-- Admin Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="anime-card rounded-2xl p-4 border border-white/10">
+          <p class="text-xs text-slate-400 font-semibold">Total Entries</p>
+          <p id="stat-total" class="font-display text-3xl font-black text-white mt-1">0</p>
+        </div>
+        <div class="anime-card rounded-2xl p-4 border border-emerald-500/20">
+          <p class="text-xs text-emerald-300 font-semibold">Free Entries</p>
+          <p id="stat-free" class="font-display text-3xl font-black text-emerald-400 mt-1">0</p>
+        </div>
+        <div class="anime-card rounded-2xl p-4 border border-purple-500/20">
+          <p class="text-xs text-purple-300 font-semibold">Paid (UPI)</p>
+          <p id="stat-paid" class="font-display text-3xl font-black text-purple-300 mt-1">0</p>
+        </div>
+        <div class="anime-card rounded-2xl p-4 border border-amber-500/25">
+          <p class="text-xs text-amber-300 font-semibold">Pending Offline</p>
+          <p id="stat-pending" class="font-display text-3xl font-black text-amber-300 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Approve Offline Entry by Code -->
+      <div class="anime-card rounded-3xl p-5 sm:p-6 border border-amber-500/35 bg-amber-950/15 space-y-3">
+        <div>
+          <h3 class="font-display text-lg font-black text-white">✅ Approve Offline Entry by Code</h3>
+          <p class="text-xs text-amber-200/80">Type the participant's 4-digit code (e.g. <code class="text-yellow-300 font-bold">ART-1234</code>) after receiving offline payment to approve their entry.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="admin-approve-code-input" type="text" placeholder="Enter code e.g. ART-1234"
+            class="flex-1 rounded-xl bg-black/40 border border-amber-400/40 px-4 py-3 text-sm text-white uppercase placeholder-slate-400 focus:outline-none focus:border-yellow-400" />
+          <button onclick="approveByCode()"
+            class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-[#07070c] font-black text-sm shadow-lg transition">
+            Approve
+          </button>
+        </div>
+      </div>
+
+      <!-- Entries List -->
+      <div class="anime-card rounded-3xl p-5 sm:p-6 border border-white/10">
+        <h3 class="font-display text-lg font-black text-white mb-4">All Registered Participants</h3>
+        <div id="admin-entries-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-400 space-y-2">
+    <p>Organized by <strong class="text-white">The_artist_Siddharth</strong> • ❄️ Winter Art Competition 2027</p>
+    <p>
+      <a href="https://youtube.com/@TheartistSiddharth" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-red-400 hover:text-red-300 font-bold transition">
+        <span>▶</span>
+        <span>Subscribe on YouTube (@TheartistSiddharth)</span>
+      </a>
+    </p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Configuration
+    const FREE_LIMIT = 10;
+    const ADMIN_PASSCODE = 'siddharth26';
+    const STORAGE_KEY = 'siddharth_art_comp_2027_entries';
+
+    // Load saved registrations from localStorage so offline codes persist across refreshes
+    let registrations = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) registrations = JSON.parse(saved);
+    } catch (e) {
+      registrations = [];
+    }
+    let currentUploadedImageDataUrl = '';
+    let isAdminUnlocked = false;
+
+    function saveRegistrations() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+      } catch (e) {
+        // Ignore storage quota errors in demo mode
+      }
+    }
+
+    function generateApprovalCode() {
+      let code;
+      do {
+        const num = Math.floor(1000 + Math.random() * 9000);
+        code = `ART-${num}`;
+      } while (registrations.some(r => r.approvalCode === code));
+      return code;
+    }
+
+    // 1. Toast Notification Helper (no alert/confirm)
+    function showToast(title, msg, icon = '✅') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 4000);
+    }
+
+    function hideToast() {
+      document.getElementById('toast-box').classList.add('hidden');
+    }
+
+    // 2. Navigation Tab Switcher
+    function switchTab(tab) {
+      const publicView = document.getElementById('view-public');
+      const adminView = document.getElementById('view-admin');
+      const navPublic = document.getElementById('nav-public');
+      const navAdmin = document.getElementById('nav-admin');
+
+      if (tab === 'public') {
+        publicView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+        navPublic.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-orange-500 to-pink-600 text-white shadow-md transition';
+        navAdmin.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center gap-1.5';
+      } else {
+        publicView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        navAdmin.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-orange-500 to-pink-600 text-white shadow-md transition flex items-center gap-1.5';
+        navPublic.className = 'px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition';
+        renderAdminEntries();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 3. Live Countdown to January 26, 2027
+    function updateCountdown() {
+      const target = new Date('2027-01-26T00:00:00+05:30').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 4. Update Spot Counter & Automatic Fee Logic UI
+    function updateSpotUI() {
+      const count = registrations.length;
+      const freeLeft = Math.max(0, FREE_LIMIT - count);
+      const progressPct = Math.min(100, (count / FREE_LIMIT) * 100);
+
+      document.getElementById('free-spots-left').textContent = freeLeft;
+      document.getElementById('total-registered').textContent = count;
+      document.getElementById('spot-progress-bar').style.width = `${progressPct}%`;
+
+      const feeBadge = document.getElementById('form-fee-badge');
+      const feeBanner = document.getElementById('dynamic-fee-banner');
+      const phonePeSection = document.getElementById('phonepe-section');
+      const utrInput = document.getElementById('inp-utr');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (count < FREE_LIMIT) {
+        // FREE MODE
+        feeBadge.textContent = `FREE ENTRY (${freeLeft} left)`;
+        feeBadge.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        feeBanner.className = 'mb-6 rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3';
+        feeBanner.innerHTML = `
+          <span class="text-2xl">🎉</span>
+          <div>
+            <p class="font-extrabold text-emerald-300 text-sm sm:text-base">Congrats! Your spot is FREE!</p>
+            <p class="text-xs text-emerald-100/80">You are among the first 10 participants (${freeLeft} free spots remaining).</p>
+          </div>`;
+        phonePeSection.classList.add('hidden');
+        utrInput.required = false;
+        submitBtn.textContent = 'Submit Free Registration 🚀';
+      } else {
+        // ₹1 UPI / OFFLINE PAY MODE
+        feeBadge.textContent = '₹1 ENTRY FEE ACTIVE';
+        feeBadge.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-purple-500/25 text-purple-200 border border-purple-400/50';
+        feeBanner.className = 'mb-6 rounded-2xl p-4 bg-purple-500/15 border border-purple-400/40 flex items-center gap-3';
+        feeBanner.innerHTML = `
+          <span class="text-2xl">💸</span>
+          <div>
+            <p class="font-extrabold text-purple-200 text-sm sm:text-base">First 10 Free Spots Full — Entry Fee is ₹1</p>
+            <p class="text-xs text-purple-100/80">Choose <strong>Option A: Pay ₹1 via UPI</strong> or <strong>Option B: Offline Pay</strong> below.</p>
+          </div>`;
+        phonePeSection.classList.remove('hidden');
+        utrInput.required = true;
+        submitBtn.textContent = 'Submit Paid Entry (₹1 UPI) 🎨';
+      }
+    }
+
+    // 5. Drawing Image Upload Live Preview
+    document.getElementById('inp-image').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        currentUploadedImageDataUrl = ev.target.result;
+        document.getElementById('upload-preview-img').src = currentUploadedImageDataUrl;
+        document.getElementById('upload-placeholder').classList.add('hidden');
+        document.getElementById('upload-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 6. Registration Form Submission
+    document.getElementById('registration-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('inp-name').value.trim();
+      const phone = document.getElementById('inp-phone').value.trim();
+      const gmail = document.getElementById('inp-gmail').value.trim();
+      const category = document.getElementById('inp-category').value;
+      const utr = document.getElementById('inp-utr').value.trim();
+      const isFree = registrations.length < FREE_LIMIT;
+
+      if (!currentUploadedImageDataUrl) {
+        showToast('Drawing Required', 'Please upload a photo of your color drawing.', '⚠️');
+        return;
+      }
+
+      if (!isFree && !utr) {
+        showToast('UTR Required', 'Please enter your UPI Transaction ID / UTR number.', '⚠️');
+        return;
+      }
+
+      const entry = {
+        id: 'ART-' + Date.now(),
+        name,
+        phone,
+        gmail,
+        category,
+        image: currentUploadedImageDataUrl,
+        feeStatus: isFree ? 'FREE' : 'PAID (UPI)',
+        approvalCode: '—',
+        utr: isFree ? '—' : utr,
+        submittedAt: new Date().toLocaleString()
+      };
+
+      registrations.unshift(entry);
+      saveRegistrations();
+      updateSpotUI();
+      renderAdminEntries();
+
+      // Reset Form
+      this.reset();
+      currentUploadedImageDataUrl = '';
+      document.getElementById('upload-placeholder').classList.remove('hidden');
+      document.getElementById('upload-preview-wrap').classList.add('hidden');
+      document.getElementById('offline-code-card').classList.add('hidden');
+
+      if (isFree) {
+        showToast('Registration Confirmed!', `Awesome ${name}! You secured a FREE spot!`, '🎉');
+      } else {
+        showToast('Paid Entry Submitted!', `Thanks ${name}! Your ₹1 UPI entry (UTR: ${utr}) is sent for admin check.`, '🎨');
+      }
+    });
+
+    // Offline Pay Submission: saves all info + generates 4-digit code
+    function submitOfflinePay() {
+      const name = document.getElementById('inp-name').value.trim();
+      const phone = document.getElementById('inp-phone').value.trim();
+      const gmail = document.getElementById('inp-gmail').value.trim();
+      const category = document.getElementById('inp-category').value;
+
+      if (!name || !phone || !gmail) {
+        showToast('Details Required', 'Please fill in Name, Phone Number, and Gmail first.', '⚠️');
+        return;
+      }
+      if (!currentUploadedImageDataUrl) {
+        showToast('Drawing Required', 'Please upload a photo of your color drawing.', '⚠️');
+        return;
+      }
+
+      const approvalCode = generateApprovalCode();
+      const entry = {
+        id: 'OFF-' + Date.now(),
+        name,
+        phone,
+        gmail,
+        category,
+        image: currentUploadedImageDataUrl,
+        feeStatus: 'PENDING (Offline)',
+        approvalCode,
+        utr: '—',
+        submittedAt: new Date().toLocaleString()
+      };
+
+      registrations.unshift(entry);
+      saveRegistrations();
+      updateSpotUI();
+      renderAdminEntries();
+
+      // Show approval code card
+      document.getElementById('generated-offline-code').textContent = approvalCode;
+      document.getElementById('generated-offline-code-inline').textContent = approvalCode;
+      document.getElementById('offline-code-card').classList.remove('hidden');
+
+      // Reset form inputs
+      document.getElementById('registration-form').reset();
+      currentUploadedImageDataUrl = '';
+      document.getElementById('upload-placeholder').classList.remove('hidden');
+      document.getElementById('upload-preview-wrap').classList.add('hidden');
+
+      showToast('Offline Entry Saved!', `Your code is ${approvalCode}. Send it to admin after paying.`, '🎫');
+    }
+
+    // 7. Admin Authentication & Dashboard Functions
+    document.getElementById('admin-login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const entered = document.getElementById('admin-pass-input').value.trim();
+      if (entered === ADMIN_PASSCODE) {
+        isAdminUnlocked = true;
+        document.getElementById('admin-login-card').classList.add('hidden');
+        document.getElementById('admin-dashboard-content').classList.remove('hidden');
+        renderAdminEntries();
+        showToast('Admin Unlocked', 'Welcome back, The_artist_Siddharth!', '🔓');
+      } else {
+        showToast('Wrong Passcode', 'Hint: Demo passcode is siddharth26', '❌');
+      }
+    });
+
+    function lockAdmin() {
+      isAdminUnlocked = false;
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('admin-login-card').classList.remove('hidden');
+      document.getElementById('admin-dashboard-content').classList.add('hidden');
+    }
+
+    function deleteEntry(id) {
+      registrations = registrations.filter(item => item.id !== id);
+      saveRegistrations();
+      updateSpotUI();
+      renderAdminEntries();
+      showToast('Entry Deleted', 'Participant entry removed successfully.', '🗑️');
+    }
+
+    function approveByCode() {
+      const input = document.getElementById('admin-approve-code-input');
+      const code = input.value.trim().toUpperCase();
+      if (!code) {
+        showToast('Code Required', 'Please enter a code like ART-1234.', '⚠️');
+        return;
+      }
+      const entry = registrations.find(r => (r.approvalCode || '').toUpperCase() === code);
+      if (!entry) {
+        showToast('Code Not Found', `No offline entry found with code ${code}.`, '❌');
+        return;
+      }
+      entry.feeStatus = 'APPROVED (Offline)';
+      saveRegistrations();
+      input.value = '';
+      renderAdminEntries();
+      showToast('Entry Approved!', `${entry.name} (${code}) is now APPROVED (Offline).`, '✅');
+    }
+
+    // Helper for admin to instantly test the "10 spots full -> ₹1 UPI / Offline Pay mode" transition
+    function addDemoFillToTen() {
+      const needed = FREE_LIMIT - registrations.length;
+      if (needed <= 0) {
+        showToast('Already Full', '10+ entries already exist! UPI & Offline Pay mode is live.', 'ℹ️');
+        return;
+      }
+      for (let i = 1; i <= needed; i++) {
+        registrations.push({
+          id: 'DEMO-' + Date.now() + '-' + i,
+          name: `Demo Artist ${registrations.length + 1}`,
+          phone: `98765432${String(registrations.length + 1).padStart(2, '0')}`,
+          gmail: `demoartist${registrations.length + 1}@gmail.com`,
+          category: i % 2 === 0 ? 'Color Painting' : 'Color Sketch',
+          image: 'https://placehold.co/400x300/1e1b4b/facc15?text=Color+Drawing',
+          feeStatus: 'FREE',
+          approvalCode: '—',
+          utr: '—',
+          submittedAt: new Date().toLocaleString()
+        });
+      }
+      saveRegistrations();
+      updateSpotUI();
+      renderAdminEntries();
+      showToast('Demo Filled to 10!', 'Go back to the Registration form to see the UPI & Offline Pay options!', '🚀');
+    }
+
+    function renderAdminEntries() {
+      const list = document.getElementById('admin-entries-list');
+      const total = registrations.length;
+      const freeCount = registrations.filter(r => r.feeStatus === 'FREE').length;
+      const paidCount = registrations.filter(r => r.feeStatus === 'PAID (UPI)').length;
+      const pendingCount = registrations.filter(r => r.feeStatus === 'PENDING (Offline)').length;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-free').textContent = freeCount;
+      document.getElementById('stat-paid').textContent = paidCount;
+      document.getElementById('stat-pending').textContent = pendingCount;
+
+      if (total === 0) {
+        list.innerHTML = `
+          <div class="col-span-full text-center py-10 text-slate-400 text-sm">
+            No registrations yet. Submit an entry on the Competition tab or click <strong class="text-cyan-300">+ Test: Fill to 10 Spots</strong> above.
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = registrations.map(entry => {
+        let badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        if (entry.feeStatus === 'PAID (UPI)') {
+          badgeClass = 'bg-purple-500/25 text-purple-200 border-purple-400/50';
+        } else if (entry.feeStatus === 'PENDING (Offline)') {
+          badgeClass = 'bg-amber-500/25 text-amber-200 border-amber-400/50';
+        } else if (entry.feeStatus === 'APPROVED (Offline)') {
+          badgeClass = 'bg-cyan-500/25 text-cyan-200 border-cyan-400/50';
+        }
+        return `
+          <div class="rounded-2xl bg-black/40 border border-white/10 overflow-hidden flex flex-col">
+            <img src="${entry.image}" onerror="this.src='https://placehold.co/400x300/0f172a/f8fafc?text=Drawing'" alt="${entry.name}" class="w-full h-44 object-cover bg-slate-900" />
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-white text-sm truncate">${entry.name}</h4>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border whitespace-nowrap ${badgeClass}">${entry.feeStatus}</span>
+                </div>
+                <p class="text-xs text-slate-300 truncate">📞 ${entry.phone}</p>
+                <p class="text-xs text-cyan-300 truncate">✉️ ${entry.gmail}</p>
+                <p class="text-[11px] text-orange-300 font-semibold">${entry.category}</p>
+                ${entry.approvalCode && entry.approvalCode !== '—' ? `<p class="text-[11px] text-yellow-300 font-mono font-bold">Code: ${entry.approvalCode}</p>` : ''}
+                ${entry.feeStatus === 'PAID (UPI)' ? `<p class="text-[11px] text-purple-300 font-mono">UTR: ${entry.utr}</p>` : ''}
+                <p class="text-[10px] text-slate-500">${entry.submittedAt}</p>
+              </div>
+              <button onclick="deleteEntry('${entry.id}')" class="w-full py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-rose-300 text-xs font-bold transition">
+                Delete Entry
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Initialize UI
+    updateSpotUI();
+  </script>
+</body>
+</html>
